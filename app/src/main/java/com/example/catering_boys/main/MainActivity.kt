@@ -13,15 +13,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.catering_boys.R
-import com.example.catering_boys.databinding.ActivityMainBinding // Import binding class
+import com.example.catering_boys.address.AlamatActivity // Import Activity Alamat
+import com.example.catering_boys.databinding.ActivityMainBinding
 import com.example.catering_boys.history.HistoryOrderActivity
 import java.util.ArrayList
 
 class MainActivity : AppCompatActivity() {
 
-    // Inisialisasi variabel binding
     private lateinit var binding: ActivityMainBinding
-
     private var modelCategoriesList: MutableList<ModelCategories> = ArrayList()
     private var modelTrendingList: MutableList<ModelTrending> = ArrayList()
     private lateinit var categoriesAdapter: CategoriesAdapter
@@ -30,7 +29,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Inflate layout menggunakan binding
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -42,9 +40,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setInitLayout() {
-        // Mengakses view langsung melalui object 'binding'
+        // Tombol Riwayat Pesanan
         binding.cvHistory.setOnClickListener {
             val intent = Intent(this@MainActivity, HistoryOrderActivity::class.java)
+            startActivity(intent)
+        }
+
+        // BARU: Klik tombol "Bantul, DIY" untuk membuka Google Maps
+        binding.btnLocationHome.setOnClickListener {
+            val intent = Intent(this@MainActivity, AlamatActivity::class.java)
             startActivity(intent)
         }
 
@@ -68,7 +72,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNavigation() {
-        // Menggunakan binding untuk bottom navigation
         binding.bottomNavigation.selectedItemId = R.id.nav_home
 
         binding.bottomNavigation.setOnItemSelectedListener { item ->
